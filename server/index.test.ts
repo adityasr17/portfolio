@@ -3,7 +3,7 @@ import { once } from 'node:events'
 import type { AddressInfo } from 'node:net'
 import { test, type TestContext } from 'node:test'
 import { createApp } from './app.js'
-import { openStore, type MessageStore } from './store.js'
+import { openStore, openWebsiteStore, type MessageStore } from './store.js'
 
 const input = { name: 'Ada', email: 'ada@example.org', message: 'Let’s work together.' }
 
@@ -54,4 +54,32 @@ test('storage failures do not report success or expose internal details', async 
   const response = await post(input)
   assert.equal(response.status, 500)
   assert.doesNotMatch(await response.text(), /internal error/)
+})
+
+test('Render never falls back to temporary SQLite storage', async (t) => {
+  const store = await openWebsiteStore({ RENDER: 'true', MONGODB_URI: '  ' })
+  assert.equal(store, null)
+  const server = createApp(store, true).listen(0, '127.0.0.1')
+  t.after(() => { server.close() })
+  await once(server, 'listening')
+  const response = await fetch('http://127.0.0.1:' + (server.address() as AddressInfo).port + '/api/contact', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input),
+  })
+  assert.equal(response.status, 503)
+  assert.match(await response.text(), /email link/)
+})
+
+test('Render applies the contact limit separately to each forwarded client', async (t) => {
+  const store = await openStore('', ':memory:')
+  const server = createApp(store, true).listen(0, '127.0.0.1')
+  t.after(async () => { server.close(); await store.close() })
+  await once(server, 'listening')
+  const post = (ip: string) => fetch('http://127.0.0.1:' + (server.address() as AddressInfo).port + '/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip },
+    body: JSON.stringify(input),
+  })
+  for (let i = 0; i < 5; i++) assert.equal((await post('192.0.2.1')).status, 201)
+  assert.equal((await post('192.0.2.1')).status, 429)
+  assert.equal((await post('192.0.2.2')).status, 201)
 })

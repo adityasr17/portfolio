@@ -21,7 +21,7 @@ export async function openStore(
   if (uri) {
     const { MongoClient } = await import('mongodb')
     const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 })
-    await client.connect()
+    // The driver connects on first use. The site can start while Atlas is provisioning.
     const db = client.db(process.env.MONGODB_DB || 'portfolio')
     const collection = db.collection<Message>('messages')
     return {
@@ -44,4 +44,10 @@ export async function openStore(
     async recent() { return read.all() as Message[] },
     async close() { db.close() },
   }
+}
+
+export function openWebsiteStore(env: NodeJS.ProcessEnv = process.env) {
+  // Render's local filesystem is ephemeral. Don't acknowledge a message there.
+  if (env.RENDER === 'true' && !env.MONGODB_URI?.trim()) return null
+  return openStore(env.MONGODB_URI?.trim() || '')
 }

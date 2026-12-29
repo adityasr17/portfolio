@@ -1,13 +1,15 @@
 import { createServer } from 'node:http'
 import express from 'express'
 import { createApp } from './app.js'
-import { openStore } from './store.js'
+import { openWebsiteStore } from './store.js'
 
 const development = process.argv.includes('--dev')
 const port = Number(process.env.PORT || 5173)
-const host = process.env.HOST || '127.0.0.1'
-const store = await openStore()
-const app = createApp(store)
+const onRender = process.env.RENDER === 'true'
+const host = process.env.HOST || (onRender ? '0.0.0.0' : '127.0.0.1')
+const store = await openWebsiteStore()
+if (!store) console.warn('Contact storage disabled. Configure MONGODB_URI on Render.')
+const app = createApp(store, onRender)
 const server = createServer(app)
 
 if (development) {
@@ -24,7 +26,9 @@ server.listen(port, host, () => {
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.once(signal, () => {
-    server.close()
-    void store.close().then(() => process.exit(0))
+    server.close(async () => {
+      await store?.close()
+      process.exit(0)
+    })
   })
 }

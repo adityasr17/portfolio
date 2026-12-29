@@ -50,6 +50,8 @@ For deployment, use a Node.js host. Set `HOST=0.0.0.0` if required by the provid
 
 ## Deploy from GitHub with Render and MongoDB Atlas
 
+The [Render Blueprint](render.yaml) defines one free Node.js service in Singapore. Use **New → Blueprint** on Render and choose this repository. Enter the private Atlas connection string in the `MONGODB_URI` prompt. Follow steps 4 and 5 below to enable database access and test the site. If you use the Blueprint, skip manual service creation.
+
 [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) serves static files. This project also needs Express for the contact form. A single [Render Web Service](https://render.com/docs/web-services) can run both the React site and API at one address.
 
 1. Push the project root to GitHub. Keep the included `.gitignore` so that `.env`, local messages, temporary files, and dependencies stay off GitHub.
@@ -60,7 +62,7 @@ For deployment, use a Node.js host. Set `HOST=0.0.0.0` if required by the provid
 | --- | --- |
 | Runtime | Node |
 | Build command | `pnpm install --frozen-lockfile --prod=false && pnpm build` |
-| Start command | `pnpm start` |
+| Start command | `node dist/server/index.js` |
 | `NODE_VERSION` | `24` |
 | `HOST` | `0.0.0.0` |
 | `MONGODB_URI` | Your private Atlas connection string, stored only in Render’s environment settings |
@@ -69,4 +71,4 @@ For deployment, use a Node.js host. Set `HOST=0.0.0.0` if required by the provid
 4. Copy [the service’s outbound IP ranges](https://render.com/docs/outbound-ip-addresses) into the Atlas IP access list. Redeploy once access is configured if the first build could not connect.
 5. Open the live URL and submit a test message. In [Atlas Data Explorer](https://www.mongodb.com/docs/atlas/atlas-ui/collections/), open **portfolio → messages** and check the new document. Future pushes to the linked branch trigger fresh deployments with auto-deploy enabled.
 
-The default local SQLite file will not persist through [Render free service restarts](https://render.com/docs/free). Use Atlas to keep the hosted inbox separate from the service’s filesystem. Your laptop can stay off. The form stores each message and the sender’s reply address. You can reply from your own email client.
+On Render the app disables SQLite because files are temporary on [free services](https://render.com/docs/free). If the Atlas connection string is missing, the site stays available and the form directs visitors to the email link. Only a successful database write triggers the confirmation screen. Use the Atlas dashboard to read messages and your email client to reply.

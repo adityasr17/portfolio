@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: aditya-singh-rathaur
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm build
+    startCommand: node dist/server/index.js
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: HOST
+        value: 0.0.0.0
+      - key: MONGODB_DB
+        value: portfolio
+      - key: MONGODB_URI
+        sync: false

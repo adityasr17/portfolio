@@ -6,8 +6,9 @@ function clean(value: unknown) {
   return typeof value === 'string' ? value.trim() : ''
 }
 
-export function createApp(store: MessageStore) {
+export function createApp(store: MessageStore | null, onRender = false) {
   const app = express()
+  if (onRender) app.set('trust proxy', 1)
   app.disable('x-powered-by')
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff')
@@ -24,6 +25,9 @@ export function createApp(store: MessageStore) {
     message: { error: 'Too many messages. Please try again in 15 minutes.' },
   })
   app.post('/api/contact', limiter, express.json({ limit: '16kb' }), async (req, res) => {
+    if (!store) {
+      return res.status(503).json({ error: 'The form is temporarily unavailable. Please use the email link instead.' })
+    }
     if (!req.is('application/json')) {
       return res.status(415).json({ error: 'Please submit the contact form as JSON.' })
     }
@@ -48,7 +52,7 @@ export function createApp(store: MessageStore) {
     if (err.status === 413) return res.status(413).json({ error: 'Message too large.' })
     if (err.status === 400) return res.status(400).json({ error: 'Invalid submission.' })
     console.error('Contact form failed', err.name)
-    return res.status(500).json({ error: 'Unable to save your message. Please try again later.' })
+    return res.status(500).json({ error: 'Unable to save your message. Please try again or use the email link.' })
   }
   app.use('/api', handleError)
   return app
