@@ -1,0 +1,250 @@
+.section-header { display: flex; justify-content: space-between; align-items: center; gap: 20px }
+.section-header a { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-weight: 740; font-size: 15px }
+.section-header a:hover { text-decoration: underline }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px }
+.project {
+  display: flex; flex-direction: column; overflow: hidden; position: relative;
+  border: 1px solid var(--line); border-radius: 19px; background: var(--bg); box-shadow: var(--shadow);
+  transition: transform .25s, border-color .25s;
+}
+.project:hover, .project:focus-within { transform: translateY(-4px); border-color: var(--accent) }
+.project-info { display: flex; flex: 1; flex-direction: column; padding: clamp(18px, 1.85vw, 28px) }
+.project-info h3 { font-size: clamp(19px, 1.53vw, 23px) }
+.project-info h3 button { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; letter-spacing: inherit }
+.project-info button::after { content: ''; position: absolute; inset: 0 }
+.project-info h3 svg { margin-top: 3px; color: var(--accent) }
+.detail { color: var(--body); font-size: 15px; line-height: 1.7; margin-top: 12px; font-weight: 490 }
+.project-info .detail { margin-bottom: 20px }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px }
+.tags li {
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  color: var(--accent); border-radius: 7px; padding: 6px 10px;
+  font-size: 12px; font-weight: 700;
+}
+.project-info .tags { margin-top: auto }
+.cover { aspect-ratio: 1.74; display: grid; place-items: center; overflow: hidden; container-type: inline-size; position: relative }
+.cover::before {
+  position: absolute; inset: 0;
+  content: ''; background: linear-gradient(45deg, transparent, #ffffff28 49.8%, #ffffff40 50%, transparent 50.2%) center / 25% 45%;
+}
+.hospital { background: linear-gradient(120deg, #d9ecff, #81b7ff); --art: #2373fc }
+.finsaathi { background: linear-gradient(120deg, #c8f7e9, #68d7bd); --art: #039a70 }
+.maintenance { background: linear-gradient(130deg, #9d9df2, #5049b4); --art: #ab9aff }
+.mini-app {
+  width: 69%; height: 79%; position: relative; background: #fff; color: #0d2343; border-radius: 3.5cqw;
+  box-shadow: 0 5cqw 10cqw #19387826, 0 1cqw 3cqw #18366812;
+  transform: rotate(-5deg); padding: 4cqw; font-size: 2.65cqw; font-weight: 600;
+  transition: transform .4s;
+}
+.finsaathi .mini-app { transform: rotate(4deg) }
+.project:hover .mini-app { transform: rotate(0deg) scale(1.04) }
+.mini-heading { display: flex; align-items: center; gap: 1.7cqw; font-size: 3.7cqw; font-weight: 800; letter-spacing: -.045em }
+.mini-heading svg { width: 4cqw; height: 4cqw; color: var(--art); stroke-width: 2.7 }
+.corner-badge {
+  position: absolute; right: -6cqw; bottom: 4cqw; background: var(--art); color: white; border: 1cqw solid #ffffff99;
+  border-radius: 50%; width: 14cqw; height: 14cqw; display: grid; place-items: center; box-shadow: 0 2cqw 4cqw #25469342;
+}
+.corner-badge svg { width: 6cqw; height: 6cqw }
+.calendar { margin-top: 4cqw }
+.calendar > div { display: flex; gap: 2cqw; align-items: center }
+.calendar > div > b { margin-right: auto; font-size: 3cqw }
+.calendar > div > svg { width: 3cqw; height: 3cqw }
+.week { margin-block: 2cqw; justify-content: space-between }
+.week span { text-align: center; padding: 1.4cqw; color: #788999; border-radius: 1.5cqw; font-size: 2.2cqw }
+.week b { display: block; font-size: 2.8cqw; margin-top: 1cqw; color: #182d4c }
+.week span:nth-child(3), .week span:nth-child(3) b { background: var(--art); color: #fff }
+.slots span { background: #eff6ff; color: #205ed5; padding: 1.4cqw 3.1cqw; border-radius: 1.4cqw; font-size: 2.45cqw }
+.chart, .signal { margin-top: 4cqw }
+.chart svg, .signal svg { width: 100%; margin-top: 2cqw }
+.maintenance .mini-app { background: linear-gradient(120deg, #1e2350, #161934); color: #f2f3ff; border: 1px solid #eceaff55 }
+.mini-heading i, .signal-key i { height: 1.6cqw; width: 1.6cqw; background: #75f5dc; border-radius: 50%; margin-left: auto }
+.signal { color: #b9bedf }
+.signal svg { background: linear-gradient(#a4b1ff14 1px, transparent 1px), linear-gradient(90deg, #a4b1ff14 1px, transparent 1px); background-size: 5cqw 5cqw; height: 17cqw }
+.signal-key { display: flex; align-items: center; justify-content: center; font-size: 2.2cqw; font-weight: 550; gap: 1cqw; margin-top: 2cqw }
+.signal-key i { background: #ac98ff; margin-left: 0 }
+.signal-key i + i { background: #7adfff; margin-left: 4cqw }
+
+.experience { background: var(--wash); border-block: 1px solid var(--line) }
+.timeline { margin-top: 45px; position: relative }
+.timeline article { display: grid; grid-template-columns: 33% 1fr; gap: 25px }
+.timeline article + article { padding-top: 50px }
+.job-meta { display: flex; gap: 20px; align-items: flex-start; position: relative; font-size: 16px }
+.job-meta p, .education p { margin-top: 6px; font-size: 14px; color: var(--body) }
+.job-icon {
+  display: grid; place-items: center; border: 1px solid var(--line); background: var(--bg); color: var(--accent);
+  flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px; box-shadow: var(--shadow);
+}
+.timeline article:not(:last-child) .job-meta::after { content: ''; position: absolute; top: 48px; bottom: -50px; left: 24px; border-left: 1px dashed var(--border) }
+.employer { font-size: 16px; font-weight: 700; margin-top: 6px; color: var(--accent) }
+.timeline .detail { max-width: 690px; font-size: 16px }
+.skill-list { margin-block: 36px 78px }
+.skill-row { display: grid; grid-template-columns: 29% 1fr; border-bottom: 1px solid var(--line); align-items: center; gap: 18px; padding: 22px 0 }
+.skill-row h3, .cert-grid h3 { font-size: 17px; font-weight: 750; letter-spacing: -.022em }
+.skill-row h3 { display: flex; gap: 12px; align-items: center }
+.skill-row h3 svg { color: var(--accent) }
+.skill-row .tags { margin: 0 }
+.skill-row .tags li { color: var(--body); background: var(--wash); font-size: 14px; font-weight: 620; padding: 8px 13px }
+.cert-title { font-size: clamp(30px, 3vw, 39px) }
+.cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px }
+.cert-grid a { padding: 22px; border: 1px solid var(--line); border-radius: 15px; display: flex; align-items: center; gap: 18px; transition: border-color .2s }
+.cert-grid a:hover { border-color: var(--accent) }
+.cert-grid a > svg { margin-left: auto; color: var(--body) }
+.cert-grid p { font-size: 13px; font-weight: 550; color: var(--body); margin-top: 6px }
+.cert-logo { display: grid; place-items: center; flex-shrink: 0; width: 45px; font-size: 35px }
+.ibm { font-size: 23px; letter-spacing: -.08em; font-weight: 800; color: var(--accent) }
+.education { display: flex; gap: 14px; border-top: 1px solid var(--line); margin-top: 25px; padding-top: 23px }
+.education svg { color: var(--accent) }
+.contact-links { align-items: flex-start; gap: 17px 27px }
+.contact-links a:nth-child(-n+2) { width: 100% }
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  color: var(--ink); background: var(--bg); border-radius: 20px; padding: 0; border: 1px solid var(--line);
+  max-height: 89dvh; width: min(92vw, 570px); box-shadow: 0 24px 80px #08153a4d;
+}
+dialog::backdrop { background: #04163680; backdrop-filter: blur(6px) }
+.dialog-body { position: relative }
+.close { position: absolute; right: 15px; top: 15px; background: var(--bg); z-index: 1; box-shadow: var(--shadow) }
+.project-details { padding: 28px }
+.project-details .button { margin-top: 22px; min-height: 45px }
+.case-study h2, .resume h2 { font-size: 29px }
+.case-study .cover { aspect-ratio: 2.6 }
+.case-study .mini-app { width: 65%; height: 44cqw; transform: translateY(-3cqw) scale(.72) }
+.resume { width: min(92vw, 830px); font-size: 14px; line-height: 1.6 }
+.resume .dialog-body { padding: 4.5% 6% 6% }
+.resume-actions { margin-bottom: 24px }
+.resume-actions button { font-size: 14px; min-height: 42px; padding: 0 16px }
+.resume-links { display: flex; gap: 2px 15px; margin-top: 6px; flex-wrap: wrap }
+.resume h3 { margin: 21px 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--line); font-size: 18px; color: var(--accent) }
+.resume a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px }
+.resume .entry { margin-top: 9px }
+.resume .project-tools { color: var(--body); font-size: .93em }
+.resume .entry span { float: right; color: var(--body) }
+.resume ul { padding-left: 20px; list-style: disc }
+
+@media (max-width: 1100px) {
+  .container { width: 90% }
+  nav { gap: 23px }
+  .nav-actions { gap: 12px }
+  .tech-row { gap: 24px }
+  .tech-row h2 { padding-right: 22px }
+  .tech-row li { gap: 6px }
+  .split { gap: 6% }
+  .project-grid { gap: 15px }
+  .tags { gap: 6px }
+  .project .tags li { font-size: 11px; padding: 6px 8px }
+}
+@media (max-width: 960px) {
+  :root { --bar: 72px }
+  .nav-bar { display: flex; justify-content: space-between }
+  nav { display: none; position: absolute; inset: 100% 0 auto; background: var(--bg); padding: 10px 5% 20px; box-shadow: 0 20px 25px #05265912 }
+  nav.open { display: grid; gap: 2px }
+  nav a[aria-current]::after { left: 0; bottom: 4px }
+  .menu-toggle { display: grid }
+  .hero-inner { min-height: 510px; grid-template-columns: 53% 47% }
+  h1 { font-size: 5.9vw }
+  .role { font-size: 3.9vw }
+  .illustration { width: 120%; margin-left: -10% }
+  .hero-actions { gap: 10px }
+  .hero-actions .button { font-size: 14px; min-height: 48px; padding: 0 17px; gap: 8px }
+  .tech-row { gap: 17px; padding-block: 24px }
+  .tech-row h2 { padding-right: 17px; font-size: 15px }
+  .tech-row li { flex-direction: column; font-size: 12px }
+  .tech-row [data-logo] { width: 24px; height: 24px; margin: 0 }
+  .tech-row [data-logo=TypeScript] { width: 22px; height: 22px }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .project:last-child { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; align-items: center }
+  .project:last-child .project-info { padding: 26px }
+  .project:last-child .cover { height: 100%; width: 100%; aspect-ratio: auto }
+  .project:last-child .mini-app { height: 45cqw }
+  .split { gap: 36px; grid-template-columns: 1fr }
+  .body-text { max-width: none }
+  .code-window pre { font-size: 16px; padding: 28px }
+  .cert-grid a { padding: 17px; gap: 12px }
+  .cert-grid h3 { font-size: 15px }
+  .cert-grid p { font-size: 12px }
+  .job-meta { gap: 13px }
+}
+@media (max-width: 740px) {
+  :root { --bar: 66px }
+  .container { width: 88% }
+  .logo { font-size: 22px; gap: 7px }
+  .logo svg { width: 32px }
+  .nav-actions { gap: 10px }
+  .hero-inner { display: flex; flex-direction: column; text-align: center; padding-block: 60px 12px }
+  h1 { font-size: clamp(40px, 10.4vw, 64px) }
+  .role { font-size: clamp(26px, 6.4vw, 38px); margin: 9px 0 16px }
+  .description { margin: auto; width: 100% }
+  .status { font-size: 12px; margin-bottom: 20px }
+  .hero-actions, .socials { justify-content: center; margin-top: 24px }
+  .socials { margin-top: 22px }
+  .illustration { width: min(108%, 450px); margin: 10px 0 0 }
+  .hero { background: radial-gradient(ellipse 85% 46% at 50% 80%, var(--sky), transparent), var(--hero) }
+  .hero::after { mask-image: linear-gradient(transparent 42%, #000 80%, transparent) }
+  .tech-row { flex-direction: column; padding-block: 26px 33px; gap: 22px }
+  .tech-row h2 { border: 0; padding: 0; font-size: 17px }
+  .tech-row ul { flex-wrap: wrap; width: 100%; justify-content: center; row-gap: 22px }
+  .tech-row li { min-width: 24%; font-size: 12px }
+  .section { padding-block: 60px }
+  .section-header { align-items: flex-start; flex-direction: column; gap: 15px }
+  .section-header a { font-size: 14px }
+  h2 { font-size: clamp(30px, 6.55vw, 38px) }
+  .project-grid { grid-template-columns: 1fr; gap: 23px; margin-top: 27px }
+  .project:last-child { display: flex; align-items: stretch }
+  .project:last-child .cover { aspect-ratio: 1.74; height: auto }
+  .project .project-info, .project:last-child .project-info { padding: 22px }
+  .project .tags li { font-size: 12px }
+  .timeline article, .skill-row, .cert-grid, .form-card form { grid-template-columns: minmax(0, 1fr) }
+  .timeline article:not(:last-child) .job-meta::after { display: none }
+  .timeline { margin-top: 30px }
+  .timeline article { gap: 18px }
+  .timeline article + article { padding-top: 30px; border-top: 1px solid var(--border); margin-top: 30px }
+  .skill-list { margin-block: 18px 45px }
+  .skill-row .tags li { font-size: 13px; padding: 7px 9px }
+  .code-window pre { font-size: 12px; padding: 19px 15px }
+  .body-text, input, textarea { font-size: 16px }
+  .form-card { padding: 20px }
+  .project-details { padding: 22px }
+  .case-study .cover { aspect-ratio: 1.74 }
+  .case-study .mini-app { transform: none }
+  .resume .entry span { display: block; float: none }
+  .resume .dialog-body { padding-top: 15px }
+}
+@media (max-width: 480px) {
+  .nav-button { padding: 0 12px; min-height: 37px; font-size: 13px; gap: 4px }
+  .nav-actions { gap: 7px }
+  .nav-actions .icon-button { width: 36px; height: 36px }
+  .nav-actions .menu-toggle { margin-right: -7px }
+  .hero-actions .button { padding-inline: 15px; font-size: 13px }
+  .hero-inner { padding-top: 46px }
+  .description { font-size: 15px }
+  .hero-actions svg { width: 17px }
+  .tech-row li { font-size: 11px }
+  footer { font-size: 12px }
+}
+@media (max-width: 363px) {
+  .nav-button svg { display: none }
+  .hero-actions .button { padding-inline: 11px; gap: 5px }
+  .hero-actions { gap: 8px }
+  .code-window pre { font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
+}
+@page { size: A4; margin: 13mm }
+@media print {
+  :root, :root[data-theme=dark] { --ink: #11203b; --body: #3c4b60; --accent: #1755bf; --line: #b4c8e5; --bg: white; color-scheme: light }
+  body:has(.resume[open]) #root, .resume .close, .resume-actions { display: none }
+  body:has(dialog[open]) { overflow: visible }
+  .resume[open] {
+    position: static; margin: 0; height: auto; width: 100%; max-width: none; max-height: none;
+    box-shadow: none; overflow: visible; border: none; border-radius: 0; font-size: 10pt; line-height: 1.43;
+  }
+  .resume::backdrop { display: none }
+  .resume .dialog-body { padding: 0 }
+  .resume h2 { font-size: 21pt }
+  .resume h3 { font-size: 12.5pt; margin: 15px 0 6px; padding-bottom: 3px }
+  .resume .entry { margin-top: 6px; break-inside: avoid }
+  .resume .entry span { float: right }
+  .resume-links { margin-top: 3px }
+  .resume a { text-decoration: none }
+}
