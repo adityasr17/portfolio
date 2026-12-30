@@ -14,22 +14,34 @@ export interface MessageStore {
   close(): Promise<void>
 }
 
+function mongoStore(uri: string): MessageStore {
+  let client: import('mongodb').MongoClient | undefined
+
+  // Keep the homepage and Render's health check independent of driver startup.
+  async function messages() {
+    const { MongoClient } = await import('mongodb')
+    client ??= new MongoClient(uri, { serverSelectionTimeoutMS: 5000 })
+    return client.db(process.env.MONGODB_DB || 'portfolio').collection<Message>('messages')
+  }
+
+  return {
+    async insert(message) {
+      const collection = await messages()
+      await collection.insertOne({ ...message })
+    },
+    async recent() {
+      const collection = await messages()
+      return collection.find({}, { projection: { _id: 0 } }).sort({ createdAt: -1 }).limit(100).toArray()
+    },
+    async close() { await client?.close() },
+  }
+}
+
 export async function openStore(
   uri = process.env.MONGODB_URI,
   filename = '.data/contact.sqlite',
 ): Promise<MessageStore> {
-  if (uri) {
-    const { MongoClient } = await import('mongodb')
-    const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 })
-    // The driver connects on first use. The site can start while Atlas is provisioning.
-    const db = client.db(process.env.MONGODB_DB || 'portfolio')
-    const collection = db.collection<Message>('messages')
-    return {
-      async insert(message) { await collection.insertOne({ ...message }) },
-      recent: () => collection.find({}, { projection: { _id: 0 } }).sort({ createdAt: -1 }).limit(100).toArray(),
-      close: () => client.close(),
-    }
-  }
+  if (uri) return mongoStore(uri)
 
   const { DatabaseSync } = await import('node:sqlite')
   mkdirSync(dirname(filename), { recursive: true })

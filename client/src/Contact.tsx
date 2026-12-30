@@ -17,11 +17,14 @@ export function Contact() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
-        signal: AbortSignal.timeout(15000),
+        // The free Render service can take about a minute to wake after idle.
+        signal: AbortSignal.timeout(90000),
       })
-      const result = await response.json()
-      if (!response.ok || !result.ok) {
-        setError(result.error || 'Your message couldn’t be saved. Please try again.')
+      const result = response.headers.get('content-type')?.includes('application/json')
+        ? await response.json()
+        : null
+      if (!response.ok || !result?.ok) {
+        setError(result?.error || 'Couldn’t confirm delivery. Please wait a minute and try again, or use the email link.')
         setStatus('error')
         return
       }

@@ -12,7 +12,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/adirathaur/',
   education: {
     institute: 'RNS Institute of Technology',
-    course: 'B.Sc. in Computer Science & Engineering',
+    course: 'B.E. in Computer Science & Engineering',
     place: 'Bengaluru, Karnataka',
     dates: 'Aug 2023 – Jun 2027',
     gpa: '8.1 / 10',
